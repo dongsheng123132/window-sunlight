@@ -1,0 +1,305 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Window sunlight calculator · Sunlanding</title>
+<style>*{box-sizing:border-box} body{background:#f6f5f1;color:#202723;font:16px/1.6 -apple-system,BlinkMacSystemFont,Arial,sans-serif;margin:auto;width:min(1120px,92%)}a{color:#193e35}h1,p{margin:0}nav{display:flex;justify-content:space-between;align-items:center}
+.sun-page{padding:36px 0 60px}
+.sun-page h1{font-size:clamp(32px,4.5vw,54px);line-height:1.13;letter-spacing:-.025em;margin:12px 0 18px;text-wrap:balance}
+.sun-page h2{font-size:clamp(22px,3vw,31px);line-height:1.35;margin:32px 0 14px}
+.sun-page p{max-width:76ch;margin:12px 0}
+.sun-page a:not(.btn){text-decoration:underline;text-underline-offset:4px}
+.sun-page .sun-kicker{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:#735330}
+.sun-lead{font-size:clamp(17px,1.65vw,20px);line-height:1.65}
+.sun-lab{display:grid;grid-template-columns:1.08fr 1fr;align-items:center;background:#fffefa;border:1px solid #d6d9d1;margin:28px 0 16px}
+.sun-board{background:#102d26;color:#fffefa;padding:24px;align-self:stretch;display:flex;flex-direction:column;justify-content:center;min-width:0;font-variant-numeric:tabular-nums}
+.sun-board svg{display:block;width:100%;max-width:480px;align-self:center;margin:8px 0}
+.sun-board p{margin:0;font-size:15px;line-height:1.6}
+.sun-board p:last-child{color:#c7d7cf;font-size:14px}
+.sun-status{display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex-wrap:wrap}
+.sun-status strong{font-size:clamp(20px,2vw,26px);font-weight:550;color:#ffcf82;line-height:1.3}
+.sun-status span{font-size:15px}
+.sun-inputs:not([hidden]),.sun-inputs details div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;padding:clamp(18px,3vw,36px)}
+.sun-inputs details div{padding:8px 0}
+.sun-inputs label,.sun-inputs summary{font-size:14px;font-weight:550;align-self:end}
+.sun-inputs input,.sun-inputs select,.sun-inputs button{display:block;margin:4px 0 0;width:100%;height:44px;min-width:0;font:inherit;font-size:16px;border:1px solid #9faea4;border-radius:5px;color:#18372e;background:#fffefa;padding:0 10px;box-sizing:border-box}
+.sun-inputs :is(details,small,label:has([type=range])){grid-column:1/-1}
+.sun-inputs small{overflow-wrap:anywhere}
+.sun-inputs small:empty{display:none}
+.sun-inputs input[type=range]{accent-color:#995716;margin:0;padding:0;cursor:ew-resize}
+.sun-inputs input:invalid{border:2px solid #a43826}
+.sun-inputs summary{cursor:pointer;padding:10px 0;border-block:1px solid #e2e2db}
+.sun-inputs button{cursor:pointer;font-size:15px}
+.sun-inputs button[hidden]{display:none}
+.sun-inputs #sun-copy{background:#193e35;color:#fff}
+.sun-note{font-size:15px;color:#4c594e}
+.sun-more{border-block:1px solid #c9cdc4;margin-top:38px;padding:24px 0;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.sun-more div{flex:1 1 300px}
+.sun-more p{margin:6px 0}
+.sun-more img{width:70px;height:70px;border-radius:15px}
+.sun-article{max-width:800px;margin:auto}
+.sun-table{width:100%;max-width:810px;border-collapse:collapse;line-height:1.4;text-align:left;font-variant-numeric:tabular-nums}
+.sun-table td,.sun-table th{border-bottom:1px solid #c9cdc4;padding:12px 10px}
+.sun-table th{font-size:14px;background:#eceee6}
+.sun-table td{font-size:15px}
+.sun-index{margin:12px 0;display:grid;gap:10px}
+@media(max-width:800px){
+  .sun-lab{grid-template-columns:1fr}
+  .sun-page{padding-top:20px}
+  .sun-board{padding:16px}
+  .sun-board svg{max-height:34vh}
+  .sun-inputs:not([hidden]){gap:10px 12px;padding:14px}
+  .sun-table :is(td,th){font-size:13px;padding:9px 4px}
+  .sun-inputs label{font-size:13px}
+}
+
+.sun-table caption{text-align:left;font-size:15px;padding:0 0 12px;color:#4c594e}
+@media(max-width:800px){
+  .sun-inputs label:has([type=range]){grid-row:1}
+  .sun-page .sun-lead{line-height:1.48;font-size:16px}
+  .sun-page .sun-lab{margin-top:16px}
+}
+
+.sun-case{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px;margin:24px 0}
+.sun-case h2{margin-top:0}
+@media(max-width:700px){.sun-case{grid-template-columns:1fr;gap:22px}}
+
+/* Subdomain header: keep the nav within a 320px viewport; the "All apps" link lives in the footer on phones. */
+.hdr .nav{gap:16px}
+.hdr .nav .nav-all{display:none}
+@media(min-width:721px){.hdr .nav .nav-all{display:inline}}
+@media(max-width:420px){.hdr .nav{gap:10px;font-size:11px}.hdr .brand small{display:none}}
+</style>
+<main class="sun-page"><nav class="sun-kicker"><span>Sunlanding · Offline</span><a class="lang-switch" href="zh.html">中文</a></nav>
+<h1>Window sunlight calculator</h1><p class="sun-lead">Will a spot on your floor get direct sunlight? Start with a south window in Shenzhen. Change latitude, direction and season to try another room.</p><section class="sun-lab" aria-label="Window sunlight calculator">
+    <div class="sun-board" aria-live="polite" aria-atomic="true"><div class="sun-status"><strong>In direct sun</strong><span>12:00 · Solar time</span></div>
+  <svg viewBox="0 0 540 456" role="img" aria-label="Sunlit floor depth 0.83–2.28 m · In direct sun">
+    <defs>
+      <pattern id="grid" width="90" height="90" x="45" y="38" patternUnits="userSpaceOnUse"><path d="M0 90V0H90" stroke="#becbc5" opacity=".36" fill="none"/></pattern>
+      <linearGradient id="beam" x2="0" y2="1"><stop stop-color="#eba64b"/><stop offset="1" stop-color="#ffe3a2"/></linearGradient>
+      <clipPath id="floor"><rect x="45" y="38" width="450" height="360"/></clipPath>
+    </defs>
+    <g fill="#d3ded9" text-anchor="middle" font-size="17">
+      <text x="270" y="24">5 m</text>
+      <text x="20" y="314">1 m</text><text x="20" y="224">2 m</text><text x="20" y="134">3 m</text><text x="20" y="44">4 m</text>
+      <text x="270" y="435">Window · 2.4 m</text>
+    </g>
+    <rect x="45" y="38" width="450" height="360" fill="#24473e" stroke="#c8d4cd" stroke-width="3"/>
+    <polygon clip-path="url(#floor)" points="378.00,323.49 162.00,323.49 162.00,193.11 378.00,193.11" fill="url(#beam)"/>
+    <rect x="45" y="38" width="450" height="360" fill="url(#grid)"/>
+    <path d="M162 398h216" stroke="#ffcc75" stroke-width="10"/>
+    <path d="M270 398v-180" stroke="#fff" stroke-width="2" stroke-dasharray="5 6"/>
+    <g transform="translate(270 218)">
+      <circle r="10" fill="#142c26" stroke="#fff" stroke-width="3"/>
+      <rect x="17" y="-15" width="72" height="30" rx="5" fill="#102821"/>
+      <text x="53" y="6" font-size="18" text-anchor="middle" fill="#fff">2 m</text>
+    </g>
+  </svg>
+  <p>Sunlit floor depth 0.83–2.28 m</p><p>Direct sun at the dot over the day ≈ 210 min · Sun altitude 44.0°</p></div>
+    <form class="sun-inputs" hidden>
+      <label>Example location<select name="city"><option value="22.54" selected>Shenzhen</option><option value="31.23" >Shanghai</option><option value="39.9" >Beijing</option><option value="40.71" >New York</option><option value="51.51" >London</option><option value="-33.87" >Sydney</option><option value="" >Custom</option></select></label>
+      <label>Latitude (°N, − for S)<input name="lat" type="number" value="22.54" min="-90" max="90" step="0.01" required></label>
+      <label>Window faces<select name="direction"><option value="0" >North</option><option value="45" >NE</option><option value="90" >East</option><option value="135" >SE</option><option value="180" selected>South</option><option value="225" >SW</option><option value="270" >West</option><option value="315" >NW</option><option value="" >Custom</option></select></label>
+      <label>Bearing (° from N)<input name="facing" type="number" value="180" min="0" max="360" step="1" required></label>
+      <label>Season<select name="season"><option value="dec" selected>Dec solstice</option><option value="equinox" >Equinox</option><option value="jun" >Jun solstice</option></select></label>
+      <label>Dot from wall (m)<input name="depth" type="number" value="2" min="0.1" max="4" step="0.1" required></label>
+      <label>Solar time · noon is 12:00<input name="hour" type="range" value="12" min="0" max="24" step="0.25" required></label>
+      <details><summary>Window dimensions</summary><div>
+       <label>Width (m)<input name="width" type="number" value="2.4" min="0.2" max="5" step="0.1" required></label>
+       <label>Sill above floor (m)<input name="sill" type="number" value="0.8" min="0" max="3" step="0.1" required></label>
+       <label>Top above floor (m)<input name="top" type="number" value="2.2" min="0.1" max="4" step="0.1" required></label>
+      </div></details>
+      <button type="reset">Reset example</button>
+      <button type="button" id="sun-copy">Copy link</button>
+      <small role="status"></small>
+    </form>
+    <noscript>This is a worked example. Enable JavaScript to change the inputs.</noscript>
+  </section>
+<p>The room is 5 m wide and 4 m deep. The dot sits on the centreline. Gold marks the sunlit floor. Solar noon is 12:00 here and can differ from your clock. Direct sun only, sampled every five minutes, with no buildings, trees, furniture, clouds or glazing. For comparisons only.</p><p><a href="https://sunlanding.hequbing.com/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=window-sunlight&amp;utm_content=offline">Open Sunlanding for iPhone to compare a real room and its floor heatmap ↗</a></p></main>
+<script type="module">// Local apparent solar time. x is right when looking out, y goes into the room.
+// The model uses three standard declinations, no clock, longitude or time zone.
+export const seasons = { dec: -23.44, equinox: 0, jun: 23.44 };
+export const example = { lat: 40.71, facing: 180, season: 'dec', hour: 12, width: 2.4, sill: 0.8, top: 2.2, depth: 2 };
+export const ranges = {
+  lat: [-90,90,0.01], facing: [0,360,1], hour: [0,24,0.25],
+  width: [0.2,5,0.1], sill: [0,3,0.1], top: [0.1,4,0.1], depth: [0.1,4,0.1]
+};
+
+export function valid(p) {
+  return Object.hasOwn(seasons,p.season) && p.sill < p.top &&
+    Object.entries(ranges).every(([key,[min,max,step]]) => {
+      const value = p[key];
+      return Number.isFinite(value) && value >= min && value <= max &&
+        Math.abs(value/step - Math.round(value/step)) < 1e-7;
+    });
+}
+
+export function estimate(p) {
+  const rad = Math.PI/180;
+  const phi = p.lat*rad, d = seasons[p.season]*rad;
+  const h = (p.hour-12)*15*rad, a = p.facing*rad;
+  const east = -Math.cos(d)*Math.sin(h);
+  const north = Math.cos(phi)*Math.sin(d)-Math.sin(phi)*Math.cos(d)*Math.cos(h);
+  const up = Math.sin(phi)*Math.sin(d)+Math.cos(phi)*Math.cos(d)*Math.cos(h);
+  const front = north*Math.cos(a)+east*Math.sin(a);
+  const altitude = Math.asin(Math.max(-1,Math.min(1,up)))/rad;
+  if (up <= 1e-8 || front <= 1e-8)
+    return { state: up <= 1e-8 ? 'night' : 'behind', altitude, hit: false };
+  const dx = (north*Math.sin(a)-east*Math.cos(a))/up;
+  const dy = front/up;
+  const near = p.sill*dy, far = p.top*dy;
+  const offset = p.depth*dx/dy;
+  const hit = p.depth >= near-1e-9 && p.depth <= far+1e-9 && Math.abs(offset) <= p.width/2+1e-9;
+  // Intersect the trapezoid with the 5 m wide, 4 m deep room before drawing.
+  const end = Math.min(p.top, 4/dy, (2.5+p.width/2)/Math.abs(dx));
+  if (end <= p.sill) return { state: 'outside', altitude, hit: false };
+  const section = z => [[z*dx-p.width/2,z*dy],[z*dx+p.width/2,z*dy]];
+  const polygon = [...section(p.sill), ...section(end).reverse()];
+  return { state:'patch', altitude, hit, polygon, near, far: end*dy };
+}
+
+// Midpoint sampling, one day, intervals of five solar minutes.
+export function minutesAtSpot(p) {
+  let minutes = 0;
+  for (let i=0; i<1440; i+=5) {
+    if (estimate({...p, hour:(i+2.5)/60}).hit) minutes += 5;
+  }
+  return minutes;
+}
+
+
+export function result(p, zh) {
+  const r = estimate(p);
+  const t = (en,cn) => zh ? cn : en;
+  const span = r.state === 'patch' ? r.near.toFixed(2)+'–'+r.far.toFixed(2)+' m' : '';
+  const summary = {
+    night:t('Sun at or below the horizon','太阳尚未升起或已落下'),
+    behind:t('Sun behind or parallel to the window','太阳在窗背面或与窗面平行'),
+    outside:t('Rays miss the floor inside this room','直射光没有落在房间地板上'),
+    patch:t('Sunlit floor depth ','地板光斑进深 ')+span
+  }[r.state];
+  const total = minutesAtSpot(p);
+  const time = String(Math.floor(p.hour)).padStart(2,'0')+':'+String(Math.round(p.hour%1*60)).padStart(2,'0');
+  // Window at the bottom of the plan. Facing out, right is screen left.
+  const points = (r.polygon || []).map(([x,y]) => (270-x*90).toFixed(2)+','+(398-y*90).toFixed(2)).join(' ');
+  const status = r.hit ? t('In direct sun','此处有直射') : t('Out of direct sun','此处无直射');
+  return `<div class="sun-status"><strong>${status}</strong><span>${time} · ${t('Solar time','太阳时')}</span></div>
+  <svg viewBox="0 0 540 456" role="img" aria-label="${summary} · ${status}">
+    <defs>
+      <pattern id="grid" width="90" height="90" x="45" y="38" patternUnits="userSpaceOnUse"><path d="M0 90V0H90" stroke="#becbc5" opacity=".36" fill="none"/></pattern>
+      <linearGradient id="beam" x2="0" y2="1"><stop stop-color="#eba64b"/><stop offset="1" stop-color="#ffe3a2"/></linearGradient>
+      <clipPath id="floor"><rect x="45" y="38" width="450" height="360"/></clipPath>
+    </defs>
+    <g fill="#d3ded9" text-anchor="middle" font-size="17">
+      <text x="270" y="24">5 m</text>
+      ${[1,2,3,4].map(n=>`<text x="20" y="${404-90*n}">${n} m</text>`).join('')}
+      <text x="270" y="435">${t('Window','窗户')} · ${p.width} m</text>
+    </g>
+    <rect x="45" y="38" width="450" height="360" fill="#24473e" stroke="#c8d4cd" stroke-width="3"/>
+    <polygon clip-path="url(#floor)" points="${points}" fill="url(#beam)"/>
+    <rect x="45" y="38" width="450" height="360" fill="url(#grid)"/>
+    <path d="M${270-p.width*45} 398h${p.width*90}" stroke="#ffcc75" stroke-width="10"/>
+    <path d="M270 398v-${90*p.depth}" stroke="#fff" stroke-width="2" stroke-dasharray="5 6"/>
+    <g transform="translate(270 ${398-p.depth*90})">
+      <circle r="10" fill="#142c26" stroke="#fff" stroke-width="3"/>
+      <rect x="17" y="-15" width="72" height="30" rx="5" fill="#102821"/>
+      <text x="53" y="6" font-size="18" text-anchor="middle" fill="#fff">${p.depth} m</text>
+    </g>
+  </svg>
+  <p>${summary}</p><p>${t('Direct sun at the dot over the day','该点全天直射')} ≈ ${total} ${t('min','分钟')} · ${t('Sun altitude','太阳高度角')} ${r.altitude.toFixed(1)}°</p>`;
+}
+
+export function widget(p,zh) {
+  const t = (en,cn) => zh ? cn : en;
+  const input = (key,label,type='number') => {
+    const [min,max,step] = ranges[key];
+    return `<label>${label}<input name="${key}" type="${type}" value="${p[key]}" min="${min}" max="${max}" step="${step}" required></label>`;
+  };
+  const choices = (name, label, values, selected) => `<label>${label}<select name="${name}">${values.map(([v,s])=>`<option value="${v}" ${v===selected?'selected':''}>${s}</option>`).join('')}</select></label>`;
+  return `<section class="sun-lab" aria-label="${t('Window sunlight calculator','窗户日照计算器')}">
+    <div class="sun-board" aria-live="polite" aria-atomic="true">${result(p,zh)}</div>
+    <form class="sun-inputs" hidden>
+      ${choices('city',t('Example location','城市示例'),[[22.54,t('Shenzhen','深圳')],[31.23,t('Shanghai','上海')],[39.9,t('Beijing','北京')],[40.71,t('New York','纽约')],[51.51,t('London','伦敦')],[-33.87,t('Sydney','悉尼')],['',t('Custom','自定义')]],p.lat)}
+      ${input('lat',t('Latitude (°N, − for S)','纬度（南纬填负数）'))}
+      ${choices('direction',t('Window faces','窗户朝外方向'),(zh?['北','东北','东','东南','南','西南','西','西北']:['North','NE','East','SE','South','SW','West','NW']).map((s,i)=>[45*i,s]).concat([['',t('Custom','自定义')]]),p.facing)}
+      ${input('facing',t('Bearing (° from N)','真北顺时针角度 °'))}
+      ${choices('season',t('Season','节气'),Object.keys(seasons).map((s,i)=>[s,(zh?['12 月至日','春分 / 秋分','6 月至日']:['Dec solstice','Equinox','Jun solstice'])[i]]),p.season)}
+      ${input('depth',t('Dot from wall (m)','圆点距窗墙（米）'))}
+      ${input('hour',t('Solar time · noon is 12:00','太阳时 · 12 点为当地太阳最高时刻'),'range')}
+      <details><summary>${t('Window dimensions','调整窗户尺寸')}</summary><div>
+       ${input('width',t('Width (m)','窗宽（米）'))}
+       ${input('sill',t('Sill above floor (m)','窗台离地（米）'))}
+       ${input('top',t('Top above floor (m)','窗顶离地（米）'))}
+      </div></details>
+      <button type="reset">${t('Reset example','恢复示例')}</button>
+      <button type="button" id="sun-copy">${t('Copy link','复制结果链接')}</button>
+      <small role="status"></small>
+    </form>
+    <noscript>${t('This is a worked example. Enable JavaScript to change the inputs.','当前为示例，开启 JavaScript 可调整参数。')}</noscript>
+  </section>`;
+}
+
+export function mount() {
+  const form = document.querySelector('.sun-inputs');
+  const board = document.querySelector('.sun-board');
+  const copy = form.querySelector('#sun-copy');
+  const message = form.querySelector('small');
+  const zh = document.documentElement.lang.startsWith('zh');
+  const fields = form.elements;
+  const get = () => Object.fromEntries(Object.keys(example).map(k=>[k,k==='season'?fields[k].value:fields[k].valueAsNumber]));
+  function preset(key,value) {
+    const select = fields[key];
+    select.value = String(value);
+    if (select.selectedIndex < 0) select.value = '';
+  }
+  function refresh() {
+    const p = get();
+    preset('city',p.lat);
+    preset('direction',p.facing);
+    message.textContent = '';
+    copy.disabled = !valid(p);
+    if (copy.disabled) {
+      board.textContent = zh ? '请在允许范围内填写数字，窗顶需高于窗台。' : 'Check input ranges. The top must be higher than the sill.';
+      return;
+    }
+    board.innerHTML = result(p,zh);
+    fields.hour.setAttribute('aria-valuetext',board.querySelector('.sun-status span').textContent);
+    const params = new URLSearchParams(p);
+    const other = document.querySelector('.lang-switch');
+    if (other) other.hash = params.toString();
+  }
+  function restore() {
+    const query = new URLSearchParams(location.hash.slice(1));
+    const p = {};
+    for (const key of Object.keys(example)) {
+      const s = query.get(key);
+      p[key] = key==='season' ? s : s?.trim() ? Number(s) : NaN;
+    }
+    if (valid(p)) {
+      for (const key of Object.keys(example)) fields[key].value = p[key];
+    }
+    refresh();
+  }
+  form.hidden = false;
+  form.addEventListener('submit',e=>e.preventDefault());
+  form.addEventListener('input',e=>{
+    const target = e.target;
+    if (target.name==='city' || target.name==='direction') {
+      const field = fields[target.name==='city'?'lat':'facing'];
+      if (!target.value) { field.select(); field.focus(); return; }
+      field.value = target.value;
+    }
+    refresh();
+  });
+  form.addEventListener('reset',()=>setTimeout(refresh,0));
+  copy.addEventListener('click',async()=>{
+    const url = new URL(location.href);
+    url.hash = new URLSearchParams(get()).toString();
+    try {
+      await navigator.clipboard.writeText(url.href);
+      message.textContent = zh ? '链接已复制，含以上参数。' : 'Link copied with these settings.';
+    } catch { window.prompt(zh?'复制链接':'Copy link',url.href); }
+  });
+  if (location.protocol==='file:') copy.hidden = true;
+  window.addEventListener('hashchange',()=>{ if (location.hash.includes('=')) restore(); });
+  restore();
+}
+
+mount();</script></html>
